@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>TK3 - Tính phí vận chuyển</title>
+</head>
+<body>
+  <h2>Tính phí vận chuyển</h2>
+  <input type="number" id="subtotal" placeholder="Nhập tổng tiền">
+  <button onclick="calculate()">Tính</button>
+
+  <p id="result"></p>
+
+  <script>
+    function calculate() {
+      const subtotal = Number(document.getElementById("subtotal").value);
+      const shipping = subtotal > 50 ? 0 : 5;
+      const total = subtotal + shipping;
+      document.getElementById("result").textContent =
+        `Phí ship: ${shipping}$ | Tổng: ${total}$`;
+    }
+  </script>
+</body>
+</html>
+

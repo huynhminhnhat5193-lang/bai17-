@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>TK8 - Hex sang RGB</title>
+</head>
+<body>
+  <h2>Chuyển đổi Hex sang RGB</h2>
+  <input type="text" id="hex" placeholder="#ff0000">
+  <button onclick="convert()">Chuyển</button>
+
+  <p id="output"></p>
+
+  <script>
+    function convert() {
+      let hex = document.getElementById("hex").value.replace("#", "");
+      if (hex.length === 3) {
+        hex = hex.split("").map(x => x + x).join("");
+      }
+      const r = parseInt(hex.substring(0, 2), 16);
+      const g = parseInt(hex.substring(2, 4), 16);
+      const b = parseInt(hex.substring(4, 6), 16);
+      document.getElementById("output").textContent = `RGB(${r}, ${g}, ${b})`;
+    }
+  </script>
+</body>
+</html>
